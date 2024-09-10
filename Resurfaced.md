@@ -26,6 +26,7 @@ For best results, you probably want to setup a HDRI, and pleasant lighting in un
 Find a HDRI texture (I've put an example below), and add it to unity.
 
 Once in Unity, set the map type to "Cube".
+
 ![image](https://github.com/user-attachments/assets/a8e21b6f-6c60-41c7-ae57-aa9d70d2491c)
 
 Drag it into the background of your part tools scene to set it as the skybox.
