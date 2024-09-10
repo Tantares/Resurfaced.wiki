@@ -20,6 +20,33 @@ Set this to "Internal-DeferredReflections".
 
 ![image](https://github.com/user-attachments/assets/f1178879-0464-49e9-8ea1-32a64aa78757)
 
+# Unity Step 3.5
+
+For best results, you probably want to setup a HDRI, and pleasant lighting in unity.
+Find a HDRI texture (I've put an example below), and add it to unity.
+
+Once in Unity, set the map type to "Cube".
+![image](https://github.com/user-attachments/assets/a8e21b6f-6c60-41c7-ae57-aa9d70d2491c)
+
+Drag it into the background of your part tools scene to set it as the skybox.
+
+![image](https://github.com/user-attachments/assets/026817a5-bc80-4f27-b02f-b151f60726f1)
+
+For lighting to work correctly, you need to enable automatic lighting updates for the scene.
+To do this, go to **Window -> Rendering -> Lighting Settings.**
+
+![image](https://github.com/user-attachments/assets/6bb1acc4-ae64-41a9-a383-38a3ca5b55e6)
+
+Once here, make sure "Auto Generate" is ticked at the bottom of the window.
+
+![image](https://github.com/user-attachments/assets/3f22afc5-62b2-401d-b73d-4a9be049a481)
+
+Here's some example HDRI images you can add to Unity.
+
+![image](https://github.com/user-attachments/assets/ceaf4435-268b-4953-86b6-a4059c2d32ab)
+![image](https://github.com/user-attachments/assets/aed64d61-c61b-4a67-9b45-779f56120a05)
+![image](https://github.com/user-attachments/assets/c01bc4cb-ed94-45eb-b84a-e5a0b42ab324)
+
 # Unity Step 4
 
 When creating a material for a part, you should now see the resurfaced shaders available for selection. You can create a material with these, and specify additional maps for metallicity, as well as tweak a few values:
