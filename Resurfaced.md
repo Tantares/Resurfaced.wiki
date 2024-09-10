@@ -35,8 +35,72 @@ When creating a material for a part, you should now see the resurfaced shaders a
 
 This is worth a fair _**warning**_, if you export a part through Part Tools with a Resurfaced material applied, you don't need to do any config work to make it work in KSP.
 
-**However**, doing so means that Shabby and Resurfaced are a hard dependency for your mod, and users will need it installed. Think carefully if you want that to be the case.
+**However**, doing so means that Shabby and Resurfaced will be a hard dependency for your mod, and users will need it installed. Think carefully if you want that to be the case.
 
 We typically would recommend exporting the part using the traditional Bumped Specular (etc.) part tools shaders. You can then apply the new shaders to your parts through optional configs. This gives users with Resurfaced the full feature set, but the parts will still work if a user doesn't have the mod.
+
+On that note, how to apply Resurfaced via config (This also allows you to patch new materials onto old parts) below.
+
+# Config Step 1
+
+The first step is to create a material config. This can be anywhere in your mod's directory, and can be named anything, but must be a `.cfg` file type.
+
+![image](https://github.com/user-attachments/assets/a3ba9f31-187f-4222-91ad-1386ea20d2fd)
+
+# Config Step 2
+
+A material definition lays down how your material will look in game.
+
+```
+SHABBY_MATERIAL_DEF
+{
+	name = va_v2_m1
+
+	shader = Resurfaced/Standard
+
+	TEXTURE
+	{
+		_MainTex  = Tantares/parts/core_va_v2/a1
+		_MetalMap = Tantares/parts/core_va_v2/me1
+		_BumpMap  = Tantares/parts/core_va_v2/n1
+	}
+
+	COLOR
+	{
+		_Color = #fff
+	}
+
+	FLOAT
+	{
+		_Metalness = 1.0
+		_Smoothness  = 1.0
+		_MetalAlbedoMultiplier = 1.5
+	}
+}
+```
+
+You can see here we are setting all the properties required.
+However, this is a very verbose example, all you really need is to define what's _**not **_in the default KSP shaders.
+
+This might be more practical:
+```
+SHABBY_MATERIAL_DEF
+{
+	name = va_v2_m1
+
+	shader = Resurfaced/Standard
+
+	TEXTURE
+	{
+		_MetalMap = Tantares/parts/core_va_v2/me1
+	}
+
+	FLOAT
+	{
+		_MetalAlbedoMultiplier = 1.5
+	}
+}
+```
+
 
 
