@@ -34,7 +34,8 @@ When creating a material for a part, you should now see the resurfaced shaders a
 # Unity Step 5
 
 This is worth a fair _**warning**_, if you export a part through Part Tools with a Resurfaced material applied, you don't need to do any config work to make it work in KSP.
-**However**m doing so means that Shabby and Resurfaced are a hard dependency for your mod, and users will need it installed. Think carefully if you want that to be the case.
+
+**However**, doing so means that Shabby and Resurfaced are a hard dependency for your mod, and users will need it installed. Think carefully if you want that to be the case.
 
 We typically would recommend exporting the part using the traditional Bumped Specular (etc.) part tools shaders. You can then apply the new shaders to your parts through optional configs. This gives users with Resurfaced the full feature set, but the parts will still work if a user doesn't have the mod.
 
