@@ -80,7 +80,7 @@ SHABBY_MATERIAL_DEF
 ```
 
 You can see here we are setting all the properties required.
-However, this is a very verbose example, all you really need is to define what's _**not **_ in the default KSP shaders.
+However, this is a very verbose example, all you really need is to define what's _**not**_ in the default KSP shaders.
 
 This might be more practical:
 ```
