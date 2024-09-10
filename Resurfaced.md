@@ -110,6 +110,14 @@ This does not need to be patched in with module manager, etc. This will be compl
 In the example below, we are saying that the part `alnair_v2_crew_s2_1` should use the `va_v2_m1` material we defined above.
 `targetMaterial = m1` means the new `va_v2_m1` material should only replace the `m1` material on the original part (i.e. if you used separate materials for the body and windows on a capsule, you may only want to replace the body.
 
+```
+SHABBY_MATERIAL_REPLACE
+	{
+		materialDef = va_v2_m1
+		targetMaterial = m1
+	}
+```
+
 ## Only replacing specific transforms.
 
 You can replace only certain meshes / transforms in your part using a target mesh, as so:
@@ -125,7 +133,7 @@ SHABBY_MATERIAL_REPLACE
 This way, only the mesh called `mesh1` would have its material replaced.
 This is probably only useful in niche scenarios, and material replacement is most likely an easier workflow for conversion.
 
-## Example:
+## Full Part Config Example:
 
 ```
 PART
