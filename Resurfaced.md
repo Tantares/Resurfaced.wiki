@@ -102,5 +102,34 @@ SHABBY_MATERIAL_DEF
 }
 ```
 
+# Config Step 3
+You can then use this material definition across multiple parts. In the part config, simply add a SHABBY_MATERIAL_REPLACE.
+This does not need to be patched in with module manager, etc. This will be completely ignored if the user doesn't have Shabby / Resurfaced.
+
+In the example below, we are saying that the part `alnair_v2_crew_s2_1` should use the `va_v2_m1` material we defined above.
+`targetMaterial = m1` means the new `va_v2_m1` material should only replace the `m1` material on the original part (i.e. if you used separate materials for the body and windows on a capsule, you may only want to replace the body.
+
+```
+PART
+{
+
+	name = alnair_v2_crew_s2_1
+	module = Part
+	author = tantares
+
+	MODEL
+	{
+		model = Tantares/parts/core_va_v2/alnair_v2_crew_s2_1
+	}
+
+	scale = 1.0
+	rescaleFactor = 1.0
+
+	SHABBY_MATERIAL_REPLACE
+	{
+		materialDef = va_v2_m1
+		targetMaterial = m1
+	}
+```
 
 
