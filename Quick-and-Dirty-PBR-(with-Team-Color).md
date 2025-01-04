@@ -27,17 +27,17 @@ It uses the following maps
 
 This material lets you make surfaces that are by default one Albedo/Smooth/Metal value per pixel and can be colored by 2 different user-chosen colors. The areas covered by those colors can be set to pull their Smoothness and Metalness from an alternate value stored in the TC texture. By convention, the idea is to set up the texture so the default textures represent a bare metal surface and the TC textures represent a very smooth paint surface. 
 
-The workflow for building a material looks like this.
-A. Decide what areas on your model will have team color
-B. Author the base textures
-  i. Albedo
-  ii. Smoothness
-  iii. Metalness
-  iv. Normal
-E. Author the Team Color masks
-D. Author the Team Color additional data
-  i. Metalness
-  ii. Smoothness
+The workflow for building a material looks like this:
+* A. Decide what areas on your model will have team color
+* B. Author the base textures
+  * i. Albedo
+  * ii. Smoothness
+  * iii. Metalness
+  * iv. Normal
+* C. Author the Team Color masks
+* D. Author the Team Color additional data
+  * i. Metalness
+  * ii. Smoothness
 
 This guide wil walk through doing this for a texture. 
 
@@ -56,28 +56,33 @@ Next, we're going to author the textures.
 
 ## Albedo 
 
-To make our albedo texture we will adjust the Diffuse texture from the previous workflow. I start by saving a copy of the file with a `-a` for Albedo suffix so things don't get confused. Here's what this looks like. 
+To make our albedo texture we will adjust the Diffuse texture from the previous workflow. I start by saving a copy of the file with a `-a` for Albedo suffix so things don't get confused. Here's what this looks like:
+
 ![image](https://github.com/user-attachments/assets/fcb7107c-e1af-41e5-ab42-9d2820b21454)
 
 We're first off going to change all that white painted metal to... TCable metal, and adjust the metals to PBR-valid albedo values. To select the right colors you can use the palette, or you can roll your own. Notice that I've removed all the white and I've also removed the blue things, which are handles
 
 ![image](https://github.com/user-attachments/assets/a1f6d316-d082-4f34-b00e-d696c2931807)
+
 The other thing to do quickly here is to change the base colors of any nonmetals. Compared to the standard Restockish color palette, I find I need to go up by 10 points in S/V for colors. This is most evident here on the window.
 
 We're also going to need to do some work to turn the 'white' into 'metal'. For my textures this involves removing the various 'paint noise' layers I use and drawing new metal burnish layers. I cranked up the opacity here to show you:
 
 ![image](https://github.com/user-attachments/assets/e631a20d-4001-4558-ad99-6c02dee47a0b)
 
-Here's the more-or-less final albedo. 
+Here's the more-or-less final albedo:
+
 ![image](https://github.com/user-attachments/assets/3eaf3af7-a14f-4d2e-aeb0-96642ce23734)
 
 
 ## Smoothness
 
 Smoothness is a pain. I start with the Specular map but it'll need some changes: 
+
 ![image](https://github.com/user-attachments/assets/e86c472a-c6c5-48f3-97df-87c618d27d41)
 
 Similar to the albedo map, we go through and use PBR smoothness values throughout and **IMPORTANTLY** a specific TC metal smoothness on the areas that will have TC. 
+
 ![image](https://github.com/user-attachments/assets/872c4e94-5e41-43e1-9061-da3317c06b04)
 
 For the look i'm going for, I actually invert the edgewear on metallized areas and cut its opacity to 50%. If you're using layer effects to do edges, check those too. In addition, I crank up the metal noise layer and the burnishing layer to get the brightness to a good place
@@ -107,7 +112,9 @@ At this point you can actually preview it in the viewport and it won't look too 
 So, now, putting the color back. We will start off by opening the Albedo texture and saving a copy of it, with the suffix `-tc` for convention. We'll also grab the `tc_template.psd` and drag its layers to the *top* of the `-tc`. file.
 
 Let's take a look at the way this template is structured:
+
 ![image](https://github.com/user-attachments/assets/e47fdfa1-e568-43c2-857f-b95908c5afa4)
+
 This is laid out so each of the maps can be authored in black and white, and transformed to fit into the R/G/B/A channels as needed. For example, to author the Priamry TC, we add layers between the `TC1Back` and `TC Red Ramp` layers. You can also turn on and off each group to work on them as neeed. 
 
 ## Primary TC
@@ -115,7 +122,9 @@ This is laid out so each of the maps can be authored in black and white, and tra
 First, I copy all the layers from the Albedo that make up the TC area into the TC1 section of the template. I also copy in layers that create detail in the color - hull lines, shadows, darkened imperfections, etc. This creates the thing we're working on 
 
 ![image](https://github.com/user-attachments/assets/f19e4592-4510-4654-bc6e-2e1cd951eed0)
+
 A reminder - we're working on a greyscale gradient-mapped image. So things you paint as white will turn bright red - the areas where TC is strongest. 
+
 ![image](https://github.com/user-attachments/assets/78b8ef9f-4746-47d6-b784-3ce2b2596aa4)
 
 This whole bit is a little artistic. You want to adjust the layers so areas where TC is present are basically white, with a few small imperfections. You can erase TC in some areas using layer masks to chip more of the paint off and show the base metal if you wish. I get good results from preserving hull lines and similar features, and preserving but reducing shadows. 
@@ -175,4 +184,5 @@ Metal with gold handles:
 ![image](https://github.com/user-attachments/assets/10a64645-03c3-43be-98d8-c792e65be9b5)
 
 Plasticky white with blue handles:
+
 ![image](https://github.com/user-attachments/assets/63d7776e-cf90-44dd-8d9a-a2c97a859f91)
