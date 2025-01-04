@@ -171,9 +171,9 @@ The Technicolor swatches use the following sets of values.
 
 To set up something like the swatches in the editor, 
 
-* For metallic colors, **Metal **-> 1, **Smooth**-> 0.6 to 1.0, **MetalBlend **and **SmoothBlend  **-> 0.0
-* For paint colors, **Metal **-> 0, **Smooth**-> 0.5 to 0.8, **MetalBlend **and **SmoothBlend  **-> 1.0
-* For plasticky colors, **Metal **-> 0, **Smooth**-> 0.8 to 1.0, **MetalBlend ** -> 0.0 and **SmoothBlend  **-> 0.5-0.7
+* For metallic colors, **Metal** -> 1, **Smooth** -> 0.6 to 1.0, **MetalBlend**a nd **SmoothBlend** -> 0.0
+* For paint colors, **Metal** -> 0, **Smooth** -> 0.5 to 0.8, **MetalBlend** and **SmoothBlend** -> 1.0
+* For plasticky colors, **Metal** -> 0, **Smooth** -> 0.8 to 1.0, **MetalBlend** -> 0.0 and **SmoothBlend** -> 0.5-0.7
 
 White paint with yellow paint handles:
 
